@@ -21,7 +21,6 @@
     "noImplicitAny": false,
     "strictNullChecks": false,
     "noImplicitThis": false,
-    "alwaysStrict": false,
 
     // Things we *do* want to catch today.
     "noFallthroughCasesInSwitch": true,
