@@ -86,12 +86,22 @@ var SnowballZoteroItems = {
   },
 
   /**
+   * @typedef {object} ImportCandidate
+   * @property {boolean} [alreadyInLibrary]
+   * @property {number} [existingItemID]
+   * @property {string} [direction]
+   * @property {string} [pdfURL]
+   * @property {string} [title]
+   * @property {string} [doi]
+   */
+
+  /**
    * Adds candidates to Zotero. Each candidate gets its own try/catch inside
    * the transaction so a single malformed item can't roll back the whole
    * batch.
    *
-   * @param {object[]} candidates
-   * @param {object}   target  { libraryID, collectionID? }
+   * @param {ImportCandidate[]} candidates
+   * @param {{libraryID: number, collectionID?: number}} target
    * @param {object}   [opts]
    * @param {boolean}  [opts.downloadPDFs=false]  Opt in to background PDF
    *        downloads for any candidate carrying `pdfURL`. Downloads run

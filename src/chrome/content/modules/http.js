@@ -533,6 +533,7 @@ var SnowballHTTP = {
     return base + jitter;
   },
 
+  /** @returns {Promise<void>} */
   _delay(ms, signal) {
     return new Promise((resolve, reject) => {
       const cleanup = () => {

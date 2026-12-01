@@ -103,6 +103,7 @@ test("starts at most twenty seed requests and reports bounded work progress", as
   let inFlight = 0;
   let peakInFlight = 0;
   let release = () => {};
+  /** @type {Promise<void>} */
   const gate = new Promise((resolve) => {
     release = () => resolve();
   });
@@ -468,6 +469,7 @@ test("bounds queued frontier while one seed still uses twenty backward workers",
   let peakInFlight = 0;
   let requests = 0;
   let release = () => {};
+  /** @type {Promise<void>} */
   const gate = new Promise((resolve) => {
     release = () => resolve();
   });
@@ -548,6 +550,7 @@ test("counts bounded worker-local frontier while many seeds are stalled", async 
   let peakInFlight = 0;
   let requests = 0;
   let release = () => {};
+  /** @type {Promise<void>} */
   const gate = new Promise((resolve) => {
     release = () => resolve();
   });
